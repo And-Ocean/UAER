@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from cflaua.data import load_processed_data
+from uaer.data import load_processed_data
 
 
 def dump_pickle(path: Path, payload) -> None:
@@ -57,7 +57,7 @@ def main() -> None:
     source = load_processed_data(args.input_path)
     source_metadata = dict(source.get("metadata", {}))
     manifest = {
-        "format": "cflaua_split_modality_pickle",
+        "format": "uaer_split_modality_pickle",
         "version": 1,
         "source": str(Path(args.input_path).resolve()),
         "metadata": {

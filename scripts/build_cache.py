@@ -9,8 +9,8 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from cflaua.cache import build_arbitration_cache
-from cflaua.data import load_processed_data
+from uaer.cache import build_arbitration_cache
+from uaer.data import load_processed_data
 
 
 def main() -> None:

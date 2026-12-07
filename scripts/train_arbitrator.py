@@ -16,13 +16,13 @@ from torch.utils.data import DataLoader, TensorDataset
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from cflaua.arbitration import (
+from uaer.arbitration import (
     FEATURE_ABLATIONS, FeatureScaler, PreferenceRouter, build_features,
     feature_names_for_ablation, loss_aware_action, pairwise_utility_votes, point_loss,
     transform_utility_votes, uncertainty_routing_loss, convex_task_loss,
 )
-from cflaua.metrics import compute_regression_metrics
-from cflaua.utils import save_json, set_seed
+from uaer.metrics import compute_regression_metrics
+from uaer.utils import save_json, set_seed
 
 
 def parse_args() -> argparse.Namespace:
@@ -376,14 +376,14 @@ def main() -> None:
             "valid_weight_mean": round(float(valid_action_weight.mean()), 6),
             "test_weight_mean": round(float(test_action_weight.mean()), 6),
         }
-    valid_cflaua_base = loss_aware_action(
+    valid_uaer_base = loss_aware_action(
         valid, valid_action_weight, args.decision_loss, args.huber_delta
     )
-    test_cflaua_base = loss_aware_action(
+    test_uaer_base = loss_aware_action(
         test, test_action_weight, args.decision_loss, args.huber_delta
     )
-    valid_cflaua = valid_cflaua_base
-    test_cflaua = test_cflaua_base
+    valid_uaer = valid_uaer_base
+    test_uaer = test_uaer_base
     valid_predictions = {
         "text": valid["y_text"],
         "av": valid["y_av"],
@@ -391,14 +391,14 @@ def main() -> None:
         "fixed_alpha": loss_aware_action(
             valid, torch.full_like(valid["labels"], fixed_alpha), args.decision_loss, args.huber_delta
         ),
-        "cflaua": valid_cflaua,
+        "uaer": valid_uaer,
     }
     raw_predictions = {
         "text": test["y_text"],
         "av": test["y_av"],
         "equal": loss_aware_action(test, torch.full_like(test["labels"], 0.5), args.decision_loss, args.huber_delta),
         "fixed_alpha": loss_aware_action(test, torch.full_like(test["labels"], fixed_alpha), args.decision_loss, args.huber_delta),
-        "cflaua": test_cflaua,
+        "uaer": test_uaer,
     }
     text_error = point_loss(test["y_text"], test["labels"], args.decision_loss, args.huber_delta)
     av_error = point_loss(test["y_av"], test["labels"], args.decision_loss, args.huber_delta)
@@ -439,7 +439,7 @@ def main() -> None:
     }
     save_json(output_dir / "metrics.json", summary)
     save_json(output_dir / "training_history.json", epoch_records)
-    scale = action_scales.get("cflaua", {}).get("scale", 1.0)
+    scale = action_scales.get("uaer", {}).get("scale", 1.0)
     save_json(output_dir / "pfc_parameters.json", {
         "fitting_split": "official_validation", "selection_loss": args.utility_loss,
         "preference_map": preference_weight_calibration, "output_scale": scale,
@@ -454,7 +454,7 @@ def main() -> None:
         with (output_dir / f"predictions_{split}.csv").open("w", newline="", encoding="utf-8") as handle:
             writer = csv.writer(handle)
             writer.writerow(["index", "label", "y_text", "y_av", "p_av", "action_weight",
-                             "pred_raw", "pred_map_only", "pred_full", "cflaua"])
+                             "pred_raw", "pred_map_only", "pred_full", "uaer"])
             writer.writerows(zip(
                 cache["indices"].tolist(), cache["labels"].tolist(), cache["y_text"].tolist(),
                 cache["y_av"].tolist(), router_output["p_av"].tolist(), weights.tolist(),
@@ -464,12 +464,12 @@ def main() -> None:
         writer = csv.writer(handle)
         writer.writerow([
             "index", "label", "y_text", "y_av", "p_av", "action_weight",
-            "cflaua_raw", *predictions.keys(),
+            "uaer_raw", *predictions.keys(),
         ])
         for row in zip(
             test["indices"].tolist(), test["labels"].tolist(), test["y_text"].tolist(), test["y_av"].tolist(),
             test_output["p_av"].tolist(), test_action_weight.tolist(),
-            raw_predictions["cflaua"].tolist(),
+            raw_predictions["uaer"].tolist(),
             *(pred.tolist() for pred in predictions.values()),
         ):
             writer.writerow(row)

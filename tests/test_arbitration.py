@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import torch
 
-from cflaua.arbitration import (
+from uaer.arbitration import (
     PreferenceRouter,
     FEATURE_NAMES,
     build_features,
@@ -14,9 +14,9 @@ from cflaua.arbitration import (
     uncertainty_routing_loss,
     convex_task_loss,
 )
-from cflaua.data import make_crossfit_split
-from cflaua.metrics import compute_regression_metrics
-from cflaua.training import fit_variance_calibration
+from uaer.data import make_crossfit_split
+from uaer.metrics import compute_regression_metrics
+from uaer.training import fit_variance_calibration
 
 
 def test_convex_task_losses_match_torch_and_freeze_expert_inputs():

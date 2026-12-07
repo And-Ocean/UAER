@@ -6,9 +6,9 @@ import torch
 from torch.utils.data import DataLoader
 from tqdm.auto import tqdm
 
-from cflaua.data import MsaDataset, load_feature_stats
-from cflaua.experts import load_expert
-from cflaua.utils import load_json, move_to_device, save_json
+from uaer.data import MsaDataset, load_feature_stats
+from uaer.experts import load_expert
+from uaer.utils import load_json, move_to_device, save_json
 
 
 def discover_seed_checkpoints(root: str | Path) -> list[Path]:

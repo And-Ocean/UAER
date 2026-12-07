@@ -10,7 +10,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from cflaua.data import is_async_payload, load_processed_data
+from uaer.data import is_async_payload, load_processed_data
 
 
 def pool_raw_segments(sequence, token_times, lengths, fps):

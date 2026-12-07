@@ -11,8 +11,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from cflaua.metrics import compute_regression_metrics
-from cflaua.utils import save_json
+from uaer.metrics import compute_regression_metrics
+from uaer.utils import save_json
 
 
 def main() -> None:
@@ -35,14 +35,14 @@ def main() -> None:
         if indices and (indices != current_indices or not np.allclose(labels, current_labels)):
             raise ValueError(f"Router seed predictions are misaligned: {directory}")
         indices, labels = current_indices, current_labels
-        predictions.append([float(row["cflaua"]) for row in rows])
+        predictions.append([float(row["uaer"]) for row in rows])
     ensemble = np.mean(np.asarray(predictions), axis=0)
-    per_seed_mae = [item["test_predictions"]["cflaua"]["MAE"] for item in metrics]
+    per_seed_mae = [item["test_predictions"]["uaer"]["MAE"] for item in metrics]
     summary = {
         "num_router_seeds": len(seed_dirs),
         "seed_dirs": [str(path) for path in seed_dirs],
-        "cflaua_seed_mae_mean": round(float(np.mean(per_seed_mae)), 6),
-        "cflaua_seed_mae_std": round(float(np.std(per_seed_mae)), 6),
+        "uaer_seed_mae_mean": round(float(np.mean(per_seed_mae)), 6),
+        "uaer_seed_mae_std": round(float(np.std(per_seed_mae)), 6),
         "router_ensemble": compute_regression_metrics(ensemble, labels, args.dataset_name),
     }
     save_json(root / "ensemble_metrics.json", summary)

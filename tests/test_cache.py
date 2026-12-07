@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import torch
 
-import cflaua.cache as cache_module
+import uaer.cache as cache_module
 
 
 def _samples(size: int) -> dict[str, torch.Tensor]:

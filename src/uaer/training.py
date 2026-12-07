@@ -10,8 +10,8 @@ from torch.utils.data import DataLoader
 from tqdm.auto import tqdm
 from transformers import get_scheduler
 
-from cflaua.metrics import compute_regression_metrics
-from cflaua.utils import move_to_device, save_json
+from uaer.metrics import compute_regression_metrics
+from uaer.utils import move_to_device, save_json
 
 
 @torch.no_grad()
@@ -61,7 +61,7 @@ def train_expert(
     patience: int,
     device: torch.device,
 ) -> dict[str, float]:
-    from cflaua.experts import save_expert
+    from uaer.experts import save_expert
 
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)

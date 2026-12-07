@@ -11,10 +11,10 @@ from torch.utils.data import DataLoader
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from cflaua.data import DATASET_NAMES, MsaDataset, infer_dataset_name, load_processed_data, make_crossfit_split, validate_text_model
-from cflaua.experts import VARIANCE_CALIBRATION_FILE, TextExpert, TextExpertConfig, load_expert
-from cflaua.training import evaluate_expert, fit_variance_calibration, train_expert
-from cflaua.utils import indices_digest, save_json, set_seed
+from uaer.data import DATASET_NAMES, MsaDataset, infer_dataset_name, load_processed_data, make_crossfit_split, validate_text_model
+from uaer.experts import VARIANCE_CALIBRATION_FILE, TextExpert, TextExpertConfig, load_expert
+from uaer.training import evaluate_expert, fit_variance_calibration, train_expert
+from uaer.utils import indices_digest, save_json, set_seed
 
 
 def parse_args() -> argparse.Namespace:
